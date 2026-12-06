@@ -4,186 +4,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Her Excellency Personalised Creations</title>
+<title>Her Excellency | Personalised Creations</title>
 <style>
+:root{--gold:#d6b45c;--black:#10100f;--cream:#f5f0e6}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#100f0d;color:#fff}
-header{background:#080808;padding:22px 15px;text-align:center;border-bottom:1px solid #c9a44c}
-.logo{color:#d9b65c;font-size:25px;font-weight:bold}
-.tagline{color:#eee;font-size:13px;margin-top:8px}
-nav{padding:14px;text-align:center;background:#171512}
-nav a{color:#e3c36b;text-decoration:none;margin:0 9px;font-size:13px}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(130deg,#17140e,#30230e)}
-.hero h1{color:#e4c36a;font-size:32px;margin:0 0 14px}
-.hero p{line-height:1.6;color:#eee}
-.btn{display:inline-block;background:#d5b45b;color:#111;padding:13px 22px;border:0;border-radius:5px;text-decoration:none;font-weight:bold;margin-top:12px}
-section{padding:35px 17px}
-h2{text-align:center;color:#e2c36d;margin-bottom:25px}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.product{background:#211e18;border:1px solid #554525;border-radius:9px;padding:17px 12px;text-align:center}
-.product .symbol{font-size:35px}
-.product h3{color:#e4c36a;font-size:16px}
-.product p{font-size:13px;color:#ddd;line-height:1.5}
-.price{color:#e4c36a;font-weight:bold}
-form{max-width:550px;margin:auto;background:#211e18;padding:20px;border-radius:10px}
-label{display:block;margin:13px 0 6px;color:#e4c36a;font-size:14px}
-input,select,textarea{width:100%;padding:12px;border-radius:5px;border:1px solid #777;background:#fff;color:#111;font-size:15px}
-textarea{min-height:90px}
-button{cursor:pointer}
-form button{width:100%;padding:15px;background:#d5b45b;border:0;border-radius:5px;font-weight:bold;font-size:16px;margin-top:18px}
-.info{text-align:center;line-height:1.8;color:#ddd}
-footer{background:#080808;text-align:center;padding:22px;color:#d8b65e;font-size:13px}
-@media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:45px}}
+body{margin:0;background:var(--cream);color:#171612;font-family:Arial,sans-serif}
+header{background:var(--black);color:white;padding:22px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.brand{color:var(--gold);font-size:21px;font-weight:bold;letter-spacing:1px}
+.brand small{display:block;color:white;font-size:10px;letter-spacing:3px;margin-top:6px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--gold)}
+.hero{min-height:430px;padding:65px 7%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.3)),url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1600') center/cover;color:white}
+.hero-content{max-width:550px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px}
+.hero h1{font-size:clamp(38px,7vw,65px);margin:15px 0;line-height:1.05}
+.hero p{color:#eee;line-height:1.8}
+.gold-btn{display:inline-block;background:var(--gold);color:#111;padding:15px 24px;text-decoration:none;border-radius:3px;font-weight:bold;margin-top:15px;border:0;cursor:pointer}
+.section{padding:55px 6%}
+.section-heading{text-align:center;margin-bottom:30px}
+.section-heading span{color:#99762d;letter-spacing:3px;font-size:11px}
+.section-heading h2{font-size:30px;margin:10px 0}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.product{background:white;border:1px solid #e5dfd1;overflow:hidden}
+.product img{width:100%;height:220px;object-fit:cover;display:block}
+.product-info{padding:17px}
+.product-info h3{margin:0 0 8px;font-size:17px}
+.product-info p{color:#777;font-size:13px;line-height:1.5}
+.price{color:#9a772e;font-weight:bold}
+.product button{width:100%;padding:12px;background:#171612;color:var(--gold);border:0;cursor:pointer;margin-top:12px}
+.cart{background:#171612;color:white;padding:35px 6%;text-align:center}
+.cart h2{color:var(--gold)}
+#cartItems{line-height:2}
+.order{max-width:650px;margin:auto;background:white;padding:25px;border:1px solid #e4d8bd}
+.order input,.order textarea,.order select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccc;font:inherit}
+.order label{font-size:13px;font-weight:bold}
+footer{background:#080808;color:white;text-align:center;padding:35px 15px}
+footer strong{color:var(--gold)}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}.hero{min-height:380px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">HER EXCELLENCY</div>
-  <div class="tagline">PERSONALISED CREATIONS</div>
-  <p>Make It Personal. Make It Special.</p>
+<div class="brand">HER EXCELLENCY<small>PERSONALISED CREATIONS</small></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#cart">My Cart</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#products">Products</a>
-  <a href="#order">Place an Order</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-<div class="hero" id="home">
-  <h1>Make Every Gift Special</h1>
-  <p>Beautiful personalised gifts made with love and creativity.<br>
-  We create special items for birthdays, celebrations and everyday moments.</p>
-  <a class="btn" href="#products">Explore Our Products</a>
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="eyebrow">PERSONALISED WITH ELEGANCE</div>
+<h1>Make Every Gift Unforgettable.</h1>
+<p>Discover beautiful personalised gifts created to celebrate your memories, your style and the people you love.</p>
+<a class="gold-btn" href="#shop">EXPLORE OUR COLLECTION</a>
 </div>
-
-<section id="products">
-  <h2>Our Products</h2>
-  <div class="products">
-
-    <div class="product">
-      <div class="symbol">🖼️</div>
-      <h3>Customised Picture Frames</h3>
-      <p>Personalised frames for your favourite memories.</p>
-      <div class="price">Starting price: GH₵80*</div>
-    </div>
-
-    <div class="product">
-      <div class="symbol">👕</div>
-      <h3>Customised T-Shirts</h3>
-      <p>Your name, message or favourite design on a shirt.</p>
-      <div class="price">Starting price: GH₵90*</div>
-    </div>
-
-    <div class="product">
-      <div class="symbol">📱</div>
-      <h3>Customised Phone Cases</h3>
-      <p>Personalised cases for different phone models.</p>
-      <div class="price">Starting price: GH₵70*</div>
-    </div>
-
-    <div class="product">
-      <div class="symbol">🥤</div>
-      <h3>Personalised Flasks</h3>
-      <p>Flasks customised with names and special messages.</p>
-      <div class="price">Starting price: GH₵100*</div>
-    </div>
-
-    <div class="product">
-      <div class="symbol">📿</div>
-      <h3>Bracelets</h3>
-      <p>Beautiful bracelets with personalised details.</p>
-      <div class="price">Starting price: GH₵45*</div>
-    </div>
-
-    <div class="product">
-      <div class="symbol">💎</div>
-      <h3>Necklaces</h3>
-      <p>Special necklaces for memorable occasions.</p>
-      <div class="price">Starting price: GH₵60*</div>
-    </div>
-
-  </div>
-  <p style="text-align:center;color:#bbb;font-size:12px">
-    *Example prices only. Confirm actual prices before publishing.
-    Final prices depend on your chosen customisation.
-  </p>
 </section>
 
-<section id="order">
-  <h2>Place Your Order</h2>
-  <form id="orderForm">
-    <label>Your full name</label>
-    <input id="customer" type="text" placeholder="Enter your name" required>
-
-    <label>Your phone number</label>
-    <input id="phone" type="tel" placeholder="Enter your number" required>
-
-    <label>Select a product</label>
-    <select id="product" required>
-      <option value="">Choose a product</option>
-      <option>Customised Picture Frame</option>
-      <option>Customised T-Shirt</option>
-      <option>Customised Phone Case</option>
-      <option>Personalised Flask</option>
-      <option>Bracelet</option>
-      <option>Necklace</option>
-    </select>
-
-    <label>Quantity</label>
-    <input id="quantity" type="number" min="1" value="1" required>
-
-    <label>Customisation details</label>
-    <textarea id="details" placeholder="Tell us the name, colour, design, phone model, shirt size or other details you want."></textarea>
-
-    <label>Delivery location</label>
-    <input id="location" type="text" placeholder="Enter your town or city" required>
-
-    <button type="submit">Send Order Through WhatsApp</button>
-  </form>
+<section class="section" id="shop">
+<div class="section-heading">
+<span>OUR COLLECTION</span>
+<h2>Shop Personalised Gifts</h2>
+<p>Thoughtful gifts. Beautifully customised.</p>
+</div>
+<div class="products">
+<div class="product">
+<img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600" alt="Picture frames">
+<div class="product-info"><h3>Custom Picture Frames</h3><p>Keep your favourite memories beautifully displayed.</p><div class="price">From GH₵80</div><button onclick="add('Custom Picture Frame',80)">Add to Cart</button></div>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="T-shirt">
+<div class="product-info"><h3>Custom T-Shirts</h3><p>Your name, message or design on a T-shirt.</p><div class="price">From GH₵90</div><button onclick="add('Custom T-Shirt',90)">Add to Cart</button></div>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1603313011108-4b4b6e6e4a0e?w=600" alt="Phone case">
+<div class="product-info"><h3>Custom Phone Cases</h3><p>Give your phone a personal touch.</p><div class="price">From GH₵70</div><button onclick="add('Custom Phone Case',70)">Add to Cart</button></div>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600" alt="Flask">
+<div class="product-info"><h3>Personalised Flasks</h3><p>Custom names and designs for everyday use.</p><div class="price">From GH₵100</div><button onclick="add('Personalised Flask',100)">Add to Cart</button></div>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600" alt="Bracelet">
+<div class="product-info"><h3>Personalised Bracelets</h3><p>Special accessories with a personal touch.</p><div class="price">From GH₵45</div><button onclick="add('Bracelet',45)">Add to Cart</button></div>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600" alt="Necklace">
+<div class="product-info"><h3>Personalised Necklaces</h3><p>Elegant necklaces made more meaningful.</p><div class="price">From GH₵60</div><button onclick="add('Necklace',60)">Add to Cart</button></div>
+</div>
+</div>
+<p style="text-align:center;margin-top:25px;font-size:12px;color:#777">Prices shown are sample starting prices. Final prices depend on customisation.</p>
 </section>
 
-<section id="contact">
-  <h2>Contact Us</h2>
-  <div class="info">
-    <p>Her Excellency Personalised Creations</p>
-    <p>Call / WhatsApp: 0201205119</p>
-    <p>Based in Kumasi, Ghana</p>
-    <p>Delivery available across Ghana.</p>
-  </div>
+<section class="cart" id="cart">
+<h2>Your Shopping Cart</h2>
+<div id="cartItems">Your cart is empty.</div>
+<p id="total">Total: GH₵0</p>
+</section>
+
+<section class="section" id="contact">
+<div class="section-heading">
+<span>LET'S CREATE SOMETHING SPECIAL</span>
+<h2>Customise Your Order</h2>
+</div>
+<form class="order" onsubmit="sendOrder(event)">
+<label>Your name</label>
+<input id="name" required placeholder="Enter your full name">
+<label>Your phone number</label>
+<input id="phone" required type="tel" placeholder="Your phone number">
+<label>Customisation details</label>
+<textarea id="details" placeholder="Names, colours, sizes, phone model or design instructions"></textarea>
+<label>Delivery location</label>
+<input id="location" required placeholder="Town or city">
+<button class="gold-btn" type="submit">ORDER THROUGH WHATSAPP</button>
+</form>
 </section>
 
 <footer>
-  <p>HER EXCELLENCY PERSONALISED CREATIONS</p>
-  <p>Make It Personal. Make It Special.</p>
-  <p>© 2026 All Rights Reserved.</p>
+<strong>HER EXCELLENCY PERSONALISED CREATIONS</strong>
+<p>Make It Personal. Make It Special.</p>
+<p>Kumasi, Ghana | Nationwide Delivery</p>
+<p>Call / WhatsApp: 0201205119</p>
+<p>© 2026 Her Excellency. All rights reserved.</p>
 </footer>
 
 <script>
-document.getElementById("orderForm").addEventListener("submit", function(e){
-  e.preventDefault();
-
-  const customer = document.getElementById("customer").value;
-  const phone = document.getElementById("phone").value;
-  const product = document.getElementById("product").value;
-  const quantity = document.getElementById("quantity").value;
-  const details = document.getElementById("details").value;
-  const location = document.getElementById("location").value;
-
-  const message =
-    "Hello Her Excellency Personalised Creations!%0A%0A" +
-    "I would like to place an order.%0A" +
-    "Name: " + encodeURIComponent(customer) + "%0A" +
-    "Phone: " + encodeURIComponent(phone) + "%0A" +
-    "Product: " + encodeURIComponent(product) + "%0A" +
-    "Quantity: " + encodeURIComponent(quantity) + "%0A" +
-    "Customisation: " + encodeURIComponent(details) + "%0A" +
-    "Delivery location: " + encodeURIComponent(location);
-
-  window.open("https://wa.me/233201205119?text=" + message, "_blank");
-});
+let cart=[];
+function add(name,price){
+cart.push({name,price});
+showCart();
+}
+function showCart(){
+let area=document.getElementById('cartItems');
+let total=0;
+if(cart.length===0){area.innerHTML='Your cart is empty.';}
+else{
+area.innerHTML=cart.map((item,i)=>{
+total+=item.price;
+return '<p>'+item.name+' — GH₵'+item.price+' <button onclick="removeItem('+i+')">Remove</button></p>';
+}).join('');
+}
+document.getElementById('total').textContent='Total: GH₵'+total;
+}
+function removeItem(i){
+cart.splice(i,1);
+showCart();
+}
+function sendOrder(e){
+e.preventDefault();
+let name=document.getElementById('name').value;
+let phone=document.getElementById('phone').value;
+let details=document.getElementById('details').value;
+let location=document.getElementById('location').value;
+let items=cart.map(x=>x.name+' (GH₵'+x.price+')').join(', ');
+if(!items)items='No products added to cart yet';
+let msg='Hello Her Excellency Personalised Creations! I want to make an order.%0AName: '+encodeURIComponent(name)+'%0APhone: '+encodeURIComponent(phone)+'%0AProducts: '+encodeURIComponent(items)+'%0ACart total (sample): '+document.getElementById('total').textContent+'%0ADetails: '+encodeURIComponent(details)+'%0ADelivery location: '+encodeURIComponent(location);
+window.open('https://wa.me/233201205119?text='+msg,'_blank');
+}
 </script>
-
 </body>
 </html>
